@@ -1,6 +1,6 @@
 # Privacy Policy – Katastero
 
-**Last updated: 2026-11-05**
+**Last updated: 2026-12-06** (version 1.3)
 
 Katastero is a browser extension that displays official Spanish
 geographic data on real-estate portal maps and analyses parcels against
@@ -16,7 +16,8 @@ The only third-party request is licence verification: when you activate
 a purchased licence key, the key and a random, per-install device id are
 sent directly to `api.polar.sh` (our store vendor / merchant of
 record) to register this device, and re-checked there about every three
-days. No browsing data, coordinates or listing data are included in
+days. If Polar cannot be reached, the extension keeps working offline for
+up to 30 days after the last successful check. No browsing data, coordinates or listing data are included in
 these requests. Purchases themselves happen on Polar's checkout;
 their own privacy policy applies there.
 
@@ -40,18 +41,31 @@ their own privacy policy applies there.
   your own Google account using Chrome's built-in mechanism. The
   developer has no access to them.
 - **Licence:** Your licence key is stored in `chrome.storage.sync` (so
-  it works on your own Chrome devices); this device's instance id and
-  last validation time are stored in `chrome.storage.local`. The
-  developer never receives either.
-- **Cache:** Analysis results are cached in-memory per browser session
-  only and discarded on restart.
+  it works on your own Chrome devices); this device's instance id, last
+  validation time and the trial dates are stored locally
+  (`chrome.storage.local` and the extension's own IndexedDB), sealed
+  against tampering. The developer never receives any of it.
+- **Cache:** Public cadastral parcel data and the answers of the official
+  geoservices are cached locally in the extension's IndexedDB (max.
+  160 MB; parcels up to 180 days, other source answers up to 30 days) so
+  repeated checks are fast and still work when a government service is
+  briefly down. The cache never leaves your computer.
+- **Support logs:** To make problems fixable, the extension keeps a small
+  local log of technical events (e.g. "map detected", "source X answered
+  HTTP 500 in 1.2 s"). Positions in it are rounded to about 1 km,
+  cadastral references, ids and URL parameters are masked, and entries
+  are deleted automatically after 7 days. The log is **never sent
+  automatically**. Only if you click "Create support report" in the
+  settings is a report file created, shown to you in full, and saved to
+  your computer – you decide whether to send it to support. You can
+  delete the logs at any time with "Delete logs".
 
 ## Permissions justification
 
 | Permission | Reason |
 |---|---|
 | `storage` | Save user preferences (layers, opacity, panel) and licence state. |
-| `alarms` | Periodic background licence revalidation (every 12 h while the browser runs). |
+| `alarms` | Periodic background licence housekeeping (every 6 h while the browser runs; the licence server is contacted only when a check is due). |
 | `host_permissions` (gov domains) | Required to fetch public map images and feature data from the official Spanish geoservices listed above. |
 | `host_permissions` (api.polar.sh) | Required to activate and periodically revalidate the licence key. |
 | `content_scripts` (portal + Google Maps domains) | Required to draw the overlays and controls on the supported real-estate portals and on embedded/hosted Google Maps views they use. |
@@ -66,6 +80,13 @@ their own privacy policy applies there.
   developer receives no copy of these requests.
 - Everything else runs locally in your browser. Settings and licence key
   sync only through your own Google account via Chrome's storage sync.
+- Support reports are created and shared only on your own initiative
+  (Art. 6(1)(a)/(b) GDPR). They are minimised by design (Art. 5(1)(c)):
+  no names, e-mail addresses, licence keys, exact positions or browsing
+  history. If you send one, it is used solely to fix your problem and
+  deleted when the case is closed.
+- US users: no personal information is sold or shared for cross-context
+  behavioural advertising (CCPA/CPRA); no data of children is processed.
 
 ## Data sharing
 

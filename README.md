@@ -15,9 +15,24 @@ Maps and turns it into a plain-language verdict per parcel.
 [Open a bug report](https://github.com/StevenDawrell/katastero-support/issues/new?template=bug_report.yml)
 
 In the extension: right-click the toolbar icon → *Extension options* →
-*Developer info* → **Run diagnostics**, then **Report a bug**.
-That copies a privacy-safe diagnostic report (no coordinates, no
-licence key, no personal data) — paste it into the issue form.
+*Developer info*:
+
+- **Report a bug** copies a short diagnostic summary (no coordinates,
+  no licence key, no personal data) and opens the issue form – paste it
+  there.
+- For hard-to-reproduce problems, use **Create support report** →
+  **Save report as file** and attach the `.json` file to the issue.
+  It records what the extension did in the last 7 days (sources,
+  timings, errors) so the problem can be traced without remote access.
+  It contains no licence key, no exact coordinates (rounded to about
+  1 km) and no cadastral references. Please look through it before
+  attaching – **issues on this repository are public**.
+
+## Licence & devices
+
+Manage your licence key, devices and invoices in the
+[customer portal](https://polar.sh/geoparcela/portal) (sign-in with
+the e-mail address used for the purchase).
 
 ## Request a feature
 

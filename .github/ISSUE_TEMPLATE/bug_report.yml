@@ -40,10 +40,22 @@ body:
     validations:
       required: false
 
+  - type: upload
+    id: report
+    attributes:
+      label: Support report (optional)
+      description: |
+        Extension options → Developer info → "Create support report" →
+        "Save report as file", then attach the .json file here. Locations
+        are rounded to about 1 km; no licence key, no cadastral references.
+        This issue will be public – look through the file first.
+    validations:
+      required: false
+
   - type: checkboxes
     id: consent
     attributes:
       label: Check
       options:
-        - label: I checked that the diagnostics contain nothing I want to keep private
+        - label: I checked that the diagnostics and the attached report contain nothing I want to keep private
           required: true
