@@ -5,6 +5,7 @@ extension – a buildability check for Spanish land that overlays
 official government geodata (Catastro and foral cadastres, SIU
 planning classes, flood zones, protected areas, seismic and
 volcanic hazard maps, landslide and soil-erosion susceptibility,
+flood history of nearby river reaches,
 PVGIS) on idealista, Fotocasa and Google
 Maps and turns it into a plain-language verdict per parcel.
 
