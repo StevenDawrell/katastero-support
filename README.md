@@ -31,7 +31,7 @@ In the extension: right-click the toolbar icon → *Extension options* →
 ## Licence & devices
 
 Manage your licence key, devices and invoices in the
-[customer portal](https://polar.sh/geoparcela/portal) (sign-in with
+[customer portal](https://stevendawrell.github.io/katastero-support/portal.html) (sign-in with
 the e-mail address used for the purchase).
 
 ## Request a feature
