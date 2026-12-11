@@ -1,6 +1,6 @@
 # Privacy Policy – Katastero
 
-**Last updated: 2026-12-06** (version 1.3)
+**Last updated: 2026-12-11** (version 1.4)
 
 Katastero is a browser extension that displays official Spanish
 geographic data on real-estate portal maps and analyses parcels against
@@ -50,6 +50,20 @@ their own privacy policy applies there.
   160 MB; parcels up to 180 days, other source answers up to 30 days) so
   repeated checks are fast and still work when a government service is
   briefly down. The cache never leaves your computer.
+- **Saved parcels (watchlist) and notes:** If you use "Save" on a parcel,
+  a compact copy of the analysis shown to you (position, cadastral
+  reference, verdict, findings) and the note you may add are stored
+  **only locally** in the browser (`chrome.storage.local` of this
+  extension; up to 200 entries). They are never transmitted, never
+  synced through your Google account and never visible to the developer.
+  You can delete single entries or the whole list on the list page at
+  any time; everything is removed when you uninstall the extension.
+- **Parcel report (A4 / PDF):** The report is created in your browser
+  from the analysis you are looking at and opened in an extension page.
+  Its data is held only in the browser session (`chrome.storage.session`)
+  and disappears when the session ends. The aerial photo is requested
+  from the official IGN image service for the parcel position, like any
+  other map image. Printing or saving as PDF is done by Chrome itself.
 - **Support logs:** To make problems fixable, the extension keeps a small
   local log of technical events (e.g. "map detected", "source X answered
   HTTP 500 in 1.2 s"). Positions in it are rounded to about 1 km,
@@ -64,7 +78,7 @@ their own privacy policy applies there.
 
 | Permission | Reason |
 |---|---|
-| `storage` | Save user preferences (layers, opacity, panel) and licence state. |
+| `storage` | Save user preferences (layers, opacity, panel), licence state and, only locally, the watchlist (saved parcels and notes). |
 | `alarms` | Periodic background licence housekeeping (every 6 h while the browser runs; the licence server is contacted only when a check is due). |
 | `host_permissions` (gov domains) | Required to fetch public map images and feature data from the official Spanish geoservices listed above. |
 | `host_permissions` (api.polar.sh) | Required to activate and periodically revalidate the licence key. |

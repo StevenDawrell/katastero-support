@@ -9,6 +9,18 @@ flood history of nearby river reaches,
 PVGIS) on idealista, Fotocasa and Google
 Maps and turns it into a plain-language verdict per parcel.
 
+## What it does
+
+- Click any map point (or open a listing) and get a traffic-light verdict
+  with plain-language reasons, parcel outline and a note when a source
+  was unavailable.
+- **Parcel report:** a printable A4 page with aerial photo, verdict and
+  findings – print it or save it as PDF.
+- **Watchlist & comparison:** save parcels with your own notes, compare up
+  to six side by side and export the list as CSV. Saved parcels stay only
+  on your computer.
+- Price per m² on the official cadastral plot area.
+
 > The extension's source code is **not** public. This repository only
 > hosts the privacy policy and the issue tracker.
 
